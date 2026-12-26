@@ -1,0 +1,7 @@
+campaign_id,campaign_name,start_date,blood_group_focus,invited_count,attended_count,units_collected,response_rate,collection_yield,data_origin
+CMP-001,University Drive — North Campus,2026-07-12,All Groups,260,86,76,0.3308,0.8837,SYNTHETIC_DEMO
+CMP-002,Community Center Summer Camp,2026-08-08,O+ / O-,210,61,56,0.2905,0.918,SYNTHETIC_DEMO
+CMP-003,Tech Park Annual Drive,2026-09-18,All Groups,320,121,110,0.3781,0.9091,SYNTHETIC_DEMO
+CMP-004,Civic Hall Emergency Outreach,2026-10-22,O- / A-,180,58,52,0.3222,0.8966,SYNTHETIC_DEMO
+CMP-005,Autumn College Blood Drive,2026-11-15,All Groups,280,96,86,0.3429,0.8958,SYNTHETIC_DEMO
+CMP-006,Year-End Holiday Drive,2026-12-10,O+ / B+,240,60,55,0.25,0.9167,SYNTHETIC_DEMO

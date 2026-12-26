@@ -1,0 +1,26 @@
+# BloodBridge AI
+
+> AI-powered blood supply intelligence platform connecting donor engagement analytics, chronological blood demand forecasting, and inventory risk monitoring.
+
+## Important Boundaries
+- Educational and operational analytics demonstration only — NOT a medical device.
+- Does NOT predict medical eligibility, determine blood compatibility, or recommend transfusions.
+- Donor benchmark (`data/sample/transfusion.data`) is real public UCI data (748 rows, Taiwan 2007).
+- Demand, inventory, stock movement, and campaign datasets (`data/synthetic/*.csv`) are clearly-labelled synthetic demonstration data.
+- Currently unlicensed (original repository had no license file).
+
+## Entry Points
+- App: `streamlit run app.py`
+- Reproducible ML CLI: `python src/train_pipeline.py`
+- Tests: `pytest -v`
+- Original preserved notebook: `Predict_Blood_Donations.ipynb`
+
+## Key Documentation
+- `README.md` — Project overview, architecture, verified metrics, setup, screenshots
+- `docs/REPOSITORY_AUDIT.md` — Audit of original notebook and findings
+- `docs/ARCHITECTURE.md` — System design & module responsibilities
+- `docs/DATA_DICTIONARY.md` — Real vs. synthetic schemas
+- `docs/MODEL_CARD.md` — Model details, evaluation metrics & limitations
+- `docs/DATA_PRIVACY.md` — Privacy, security & Responsible AI governance
+- `docs/LIMITATIONS.md` — Known data, modeling & engineering constraints
+- `docs/USAGE.md` — Installation & walkthrough
