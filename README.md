@@ -7,6 +7,10 @@
 **Blood Supply Intelligence, Demand Forecasting, Inventory Analytics & Realtime Data Feeds**
 
 <p>
+  <img src="assets/banner/bloodbridge_banner.svg" alt="BloodBridge AI — Donor Intelligence, Demand Forecasting, and Inventory & Realtime Analytics" width="100%" />
+</p>
+
+<p>
   <a href="https://sidtyagi001.github.io/BloodBridge-AI/"><img src="https://img.shields.io/badge/LIVE%20DEMO-Launch%20Interactive%20App-C81E3A?style=for-the-badge&logo=githubpages&logoColor=white" alt="Launch Live Demo" /></a>
   <a href="#-quick-start"><img src="https://img.shields.io/badge/QUICK%20START-Run%20Locally-0B1F3A?style=for-the-badge&logo=streamlit&logoColor=white" alt="Run Locally" /></a>
   <a href="docs/MODEL_CARD.md"><img src="https://img.shields.io/badge/MODEL%20CARD-Verified%20Metrics-0F766E?style=for-the-badge" alt="Model Card" /></a>

@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 340" width="1280" height="340" role="img" aria-label="BloodBridge AI visual banner">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#081529" />
+      <stop offset="55%" stop-color="#0F2747" />
+      <stop offset="100%" stop-color="#1D1932" />
+    </linearGradient>
+    <radialGradient id="glowCrimson" cx="18%" cy="55%" r="36%">
+      <stop offset="0%" stop-color="#C81E3A" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#C81E3A" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glowTeal" cx="84%" cy="48%" r="34%">
+      <stop offset="0%" stop-color="#0F766E" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#0F766E" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glowCenter" cx="50%" cy="35%" r="40%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="bridgeLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F43F5E" stop-opacity="0.9" />
+      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#2DD4BF" stop-opacity="0.95" />
+    </linearGradient>
+    <linearGradient id="dropGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F43F5E" />
+      <stop offset="100%" stop-color="#9F1239" />
+    </linearGradient>
+    <linearGradient id="forecastArea" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.30" />
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.0" />
+    </linearGradient>
+    <linearGradient id="cardBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.02" />
+    </linearGradient>
+    <clipPath id="rounded">
+      <rect x="0" y="0" width="1280" height="340" rx="18" ry="18" />
+    </clipPath>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#94A3B8" stroke-opacity="0.08" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <g clip-path="url(#rounded)">
+    <!-- Base & ambient glows -->
+    <rect width="1280" height="340" fill="url(#bg)" />
+    <rect width="1280" height="340" fill="url(#grid)" />
+    <rect width="1280" height="340" fill="url(#glowCrimson)" />
+    <rect width="1280" height="340" fill="url(#glowTeal)" />
+    <rect width="1280" height="340" fill="url(#glowCenter)" />
+
+    <!-- Subtle top accent bar -->
+    <rect x="0" y="0" width="1280" height="4" fill="url(#bridgeLine)" />
+
+    <!-- Data-flow bridge arcs connecting the 3 engines -->
+    <path d="M 326 170 C 378 122, 412 122, 464 170" fill="none" stroke="url(#bridgeLine)" stroke-width="2.5" stroke-dasharray="6 5" opacity="0.85" />
+    <path d="M 326 170 C 378 218, 412 218, 464 170" fill="none" stroke="#F43F5E" stroke-width="1.4" opacity="0.35" />
+    <path d="M 816 170 C 868 122, 902 122, 954 170" fill="none" stroke="url(#bridgeLine)" stroke-width="2.5" stroke-dasharray="6 5" opacity="0.85" />
+    <path d="M 816 170 C 868 218, 902 218, 954 170" fill="none" stroke="#2DD4BF" stroke-width="1.4" opacity="0.35" />
+
+    <!-- Traveling nodes on arcs -->
+    <circle cx="395" cy="134" r="4.5" fill="#F43F5E" />
+    <circle cx="395" cy="134" r="9" fill="#F43F5E" opacity="0.24" />
+    <circle cx="885" cy="134" r="4.5" fill="#2DD4BF" />
+    <circle cx="885" cy="134" r="9" fill="#2DD4BF" opacity="0.24" />
+
+    <!-- Left Card: Donor Intelligence -->
+    <g transform="translate(86, 62)">
+      <rect width="240" height="216" rx="16" fill="url(#cardBg)" stroke="#F43F5E" stroke-opacity="0.35" stroke-width="1.5" />
+      <!-- Droplet icon -->
+      <path d="M 74 58 C 74 58 44 96 44 118 A 30 30 0 0 0 104 118 C 104 96 74 58 74 58 Z" fill="url(#dropGrad)" />
+      <path d="M 62 118 A 14 14 0 0 0 76 132" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round" />
+      <!-- RFM signal bars -->
+      <rect x="132" y="72" width="76" height="8" rx="4" fill="#F43F5E" opacity="0.9" />
+      <rect x="132" y="92" width="58" height="8" rx="4" fill="#FB7185" opacity="0.72" />
+      <rect x="132" y="112" width="68" height="8" rx="4" fill="#FDA4AF" opacity="0.58" />
+      <rect x="132" y="132" width="42" height="8" rx="4" fill="#E2E8F0" opacity="0.35" />
+      <!-- Footer pills -->
+      <rect x="28" y="166" width="184" height="26" rx="13" fill="#C81E3A" fill-opacity="0.24" stroke="#F43F5E" stroke-opacity="0.4" />
+      <text x="120" y="183" text-anchor="middle" fill="#FFE4E6" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.06em">DONOR INTELLIGENCE</text>
+    </g>
+
+    <!-- Center Card: Demand Forecasting -->
+    <g transform="translate(464, 46)">
+      <rect width="352" height="248" rx="16" fill="url(#cardBg)" stroke="#38BDF8" stroke-opacity="0.38" stroke-width="1.5" />
+      <!-- Subtle chart grid -->
+      <line x1="28" y1="68" x2="324" y2="68" stroke="#94A3B8" stroke-opacity="0.16" stroke-dasharray="3 4" />
+      <line x1="28" y1="108" x2="324" y2="108" stroke="#94A3B8" stroke-opacity="0.16" stroke-dasharray="3 4" />
+      <line x1="28" y1="148" x2="324" y2="148" stroke="#94A3B8" stroke-opacity="0.16" stroke-dasharray="3 4" />
+      <line x1="28" y1="184" x2="324" y2="184" stroke="#94A3B8" stroke-opacity="0.26" />
+      <!-- Forecast split marker -->
+      <line x1="208" y1="54" x2="208" y2="184" stroke="#94A3B8" stroke-opacity="0.45" stroke-dasharray="4 4" />
+      <!-- Area under historical line -->
+      <path d="M 28 158 L 62 142 L 96 150 L 132 122 L 168 130 L 208 106 L 208 184 L 28 184 Z" fill="url(#forecastArea)" />
+      <!-- 95% confidence band -->
+      <path d="M 208 106 L 246 80 L 286 68 L 324 58 L 324 134 L 286 128 L 246 120 Z" fill="#F43F5E" fill-opacity="0.20" />
+      <!-- Historical line -->
+      <polyline points="28,158 62,142 96,150 132,122 168,130 208,106" fill="none" stroke="#E2E8F0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      <!-- Forecast dashed line -->
+      <polyline points="208,106 246,98 286,94 324,86" fill="none" stroke="#F43F5E" stroke-width="3" stroke-dasharray="6 4" stroke-linecap="round" />
+      <!-- Highlight dots -->
+      <circle cx="208" cy="106" r="5" fill="#FFFFFF" stroke="#38BDF8" stroke-width="2.5" />
+      <circle cx="324" cy="86" r="5" fill="#F43F5E" stroke="#FFFFFF" stroke-width="2" />
+      <!-- Footer pill -->
+      <rect x="64" y="200" width="224" height="28" rx="14" fill="#0284C7" fill-opacity="0.24" stroke="#38BDF8" stroke-opacity="0.45" />
+      <text x="176" y="218" text-anchor="middle" fill="#E0F2FE" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.06em">DEMAND FORECASTING</text>
+    </g>
+
+    <!-- Right Card: Inventory & Realtime -->
+    <g transform="translate(954, 62)">
+      <rect width="240" height="216" rx="16" fill="url(#cardBg)" stroke="#2DD4BF" stroke-opacity="0.35" stroke-width="1.5" />
+      <!-- Live pulse dot top right -->
+      <circle cx="212" cy="26" r="5" fill="#2DD4BF" />
+      <circle cx="212" cy="26" r="10" fill="#2DD4BF" opacity="0.22" />
+      <!-- Inventory bars (8 blood groups motif) -->
+      <rect x="30" y="70" width="16" height="76" rx="4" fill="#2DD4BF" opacity="0.92" />
+      <rect x="54" y="106" width="16" height="40" rx="4" fill="#F43F5E" opacity="0.92" />
+      <rect x="78" y="62" width="16" height="84" rx="4" fill="#2DD4BF" opacity="0.86" />
+      <rect x="102" y="96" width="16" height="50" rx="4" fill="#FBBF24" opacity="0.9" />
+      <rect x="126" y="82" width="16" height="64" rx="4" fill="#2DD4BF" opacity="0.82" />
+      <rect x="150" y="114" width="16" height="32" rx="4" fill="#F43F5E" opacity="0.85" />
+      <rect x="174" y="90" width="16" height="56" rx="4" fill="#FBBF24" opacity="0.84" />
+      <rect x="198" y="102" width="16" height="44" rx="4" fill="#2DD4BF" opacity="0.78" />
+      <!-- Threshold dashed line -->
+      <line x1="24" y1="98" x2="218" y2="98" stroke="#F8FAFC" stroke-opacity="0.45" stroke-dasharray="4 3" stroke-width="1.5" />
+      <!-- Footer pill -->
+      <rect x="28" y="166" width="184" height="26" rx="13" fill="#0F766E" fill-opacity="0.28" stroke="#2DD4BF" stroke-opacity="0.45" />
+      <text x="120" y="183" text-anchor="middle" fill="#CCFBF1" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.06em">INVENTORY &amp; REALTIME</text>
+    </g>
+
+    <!-- Corner subtle border -->
+    <rect x="0.75" y="0.75" width="1278.5" height="338.5" rx="18" ry="18" fill="none" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="1.5" />
+  </g>
+</svg>
