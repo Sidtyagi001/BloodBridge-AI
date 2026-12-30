@@ -223,15 +223,29 @@ def get_default_datasets() -> dict:
 
 
 def get_active_datasets() -> dict:
-    """Return active datasets (respecting any validated CSV uploaded in Data Centre)."""
+    """Return active datasets (respecting realtime feeds or CSV uploads in Data Centre)."""
     base = get_default_datasets()
     active = dict(base)
-    if "uploaded_donor" in st.session_state:
+    if "realtime_donor" in st.session_state:
+        active["donor"] = st.session_state["realtime_donor"]
+        active["donor_origin"] = "REALTIME_FEED"
+    elif "uploaded_donor" in st.session_state:
         active["donor"] = st.session_state["uploaded_donor"]
-    if "uploaded_demand" in st.session_state:
+        active["donor_origin"] = "USER_UPLOAD"
+    else:
+        active["donor_origin"] = "REAL_PUBLIC_BENCHMARK"
+
+    if "realtime_demand" in st.session_state:
+        active["demand"] = st.session_state["realtime_demand"]
+        active["demand_origin"] = "REALTIME_FEED"
+    elif "uploaded_demand" in st.session_state:
         active["demand"] = st.session_state["uploaded_demand"]
         active["demand_origin"] = "USER_UPLOAD"
-    if "uploaded_inventory" in st.session_state:
+
+    if "realtime_inventory" in st.session_state:
+        active["inventory"] = st.session_state["realtime_inventory"]
+        active["inventory_origin"] = "REALTIME_FEED"
+    elif "uploaded_inventory" in st.session_state:
         active["inventory"] = st.session_state["uploaded_inventory"]
         active["inventory_origin"] = "USER_UPLOAD"
     return active

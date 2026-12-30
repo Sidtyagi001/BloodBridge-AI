@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BloodBridge AI — Interactive Blood Supply Intelligence Demo</title>
+  <meta name="description" content="Explore BloodBridge AI in your browser: donor RFM segmentation, chronological demand forecasting, inventory expiry tracking, shortage-risk analysis, and what-if scenario stress-testing." />
+  <link rel="icon" type="image/svg+xml" href="./assets/logo/bloodbridge_logo.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#demo">Skip to live demo</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="BloodBridge AI home">
+        <img src="./assets/logo/bloodbridge_logo.svg" alt="" width="30" height="30" />
+        <span>BloodBridge AI</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#demo">Live Demo</a></li>
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="#use-cases">Use Cases</a></li>
+          <li><a href="#compare">Web vs Local</a></li>
+          <li><a href="#screenshots">Screenshots</a></li>
+          <li><a href="#install">Install</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch color theme" title="Toggle light/dark theme">
+          <span id="theme-icon" aria-hidden="true">🌙</span>
+          <span id="theme-label">Dark</span>
+        </button>
+        <a class="btn btn-secondary btn-sm" href="https://github.com/Sidtyagi001/BloodBridge-AI" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-eyebrow">Interactive Browser Demo · No API Keys · Zero Install</div>
+        <h1>Blood Supply Intelligence, Demand Forecasting &amp; Donor Analytics</h1>
+        <p class="hero-lead">
+          BloodBridge AI connects behavioural donor analytics, chronological blood demand forecasting,
+          and inventory expiry monitoring into one shortage-risk dashboard and What-If Scenario Lab.
+        </p>
+        <div class="hero-badges">
+          <span class="badge badge-real">Real Benchmark: UCI Donor Dataset (748 rows)</span>
+          <span class="badge badge-syn">Synthetic Demo: Demand · Inventory · Movements · Campaigns</span>
+          <span class="badge badge-neutral">100% Client-Side Static Hosting</span>
+        </div>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#demo">Launch Live Demo</a>
+          <a class="btn btn-secondary" href="#install">Run Full Streamlit App Locally</a>
+          <a class="btn btn-secondary" href="https://github.com/Sidtyagi001/BloodBridge-AI" target="_blank" rel="noopener">View Source Code</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Interactive Demo -->
+    <section id="demo" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Interactive Workspace</span>
+          <h2>Explore BloodBridge AI Live</h2>
+          <p>
+            Sample data loads automatically on first visit. Deterministic analytics, RFM segmentation,
+            threshold math, scenario simulations, and CSV validation run live in your browser.
+            Heavy ML fits (<code>XGBoost</code>, <code>Random Forest</code>, <code>Gradient Boosting</code>,
+            <code>Holt-Winters</code>, <code>SHAP</code>) use real outputs precomputed from the Python pipeline and are labelled clearly.
+          </p>
+        </div>
+
+        <div id="demo-status" class="status-banner" role="status" aria-live="polite">
+          <div class="spinner" aria-hidden="true"></div>
+          <span>Loading real UCI benchmark and precomputed Python pipeline outputs…</span>
+        </div>
+
+        <div id="demo-shell" class="demo-shell" hidden>
+          <div class="tablist" role="tablist" aria-label="BloodBridge AI modules">
+            <button class="tab-btn" role="tab" id="tab-overview" aria-selected="true" aria-controls="panel-overview" data-tab="overview">Overview</button>
+            <button class="tab-btn" role="tab" id="tab-donors" aria-selected="false" aria-controls="panel-donors" data-tab="donors" tabindex="-1">Donor Intelligence</button>
+            <button class="tab-btn" role="tab" id="tab-demand" aria-selected="false" aria-controls="panel-demand" data-tab="demand" tabindex="-1">Demand Forecasting</button>
+            <button class="tab-btn" role="tab" id="tab-inventory" aria-selected="false" aria-controls="panel-inventory" data-tab="inventory" tabindex="-1">Inventory</button>
+            <button class="tab-btn" role="tab" id="tab-scenario" aria-selected="false" aria-controls="panel-scenario" data-tab="scenario" tabindex="-1">Scenario Lab</button>
+            <button class="tab-btn" role="tab" id="tab-models" aria-selected="false" aria-controls="panel-models" data-tab="models" tabindex="-1">Model Lab</button>
+            <button class="tab-btn" role="tab" id="tab-data" aria-selected="false" aria-controls="panel-data" data-tab="data" tabindex="-1">Data Centre</button>
+          </div>
+
+          <!-- Panel 1: Overview -->
+          <section id="panel-overview" class="tab-panel active" role="tabpanel" aria-labelledby="tab-overview">
+            <div class="panel-header">
+              <div>
+                <h3>Unified Supply Overview &amp; Shortage Risk</h3>
+                <p>Combines live inventory thresholds with precomputed chronological demand forecasts. Donor estimates are kept strictly separate from confirmed stock.</p>
+              </div>
+              <div class="controls-row" style="margin-bottom:0;">
+                <div class="control-group" style="min-width:130px;">
+                  <label for="overview-horizon">Forecast Horizon</label>
+                  <select id="overview-horizon">
+                    <option value="7">7 Days</option>
+                    <option value="14" selected>14 Days</option>
+                    <option value="30">30 Days</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div id="overview-kpis" class="kpi-grid"></div>
+            <div class="grid-2">
+              <div class="card">
+                <h4>Usable Stock vs. Forecast Demand by Blood Group</h4>
+                <div id="overview-bar-chart" class="chart-box"></div>
+              </div>
+              <div class="card">
+                <h4>Donor Return-Rate by RFM Segment <span class="badge badge-real">Real UCI</span></h4>
+                <div id="overview-segment-chart" class="chart-box"></div>
+              </div>
+            </div>
+            <div class="card mt-16">
+              <h4>Integrated Shortage-Risk Matrix</h4>
+              <div class="table-wrap" id="overview-risk-table"></div>
+            </div>
+            <div class="provenance-note">
+              <strong>Data Separation Guarantee:</strong> Predicted donor return propensity is behavioural context only and is <strong>never</strong> added to confirmed usable inventory.
+            </div>
+          </section>
+
+          <!-- Panel 2: Donor Intelligence -->
+          <section id="panel-donors" class="tab-panel" role="tabpanel" aria-labelledby="tab-donors" hidden>
+            <div class="panel-header">
+              <div>
+                <h3>Engine 1 — Donor Intelligence</h3>
+                <p>Live RFM segmentation, engagement scoring (0–100), tenure cohorts, and recency buckets on the anonymized donor dataset.</p>
+              </div>
+              <span id="donor-origin-badge" class="badge badge-real">Real UCI Benchmark · 748 rows</span>
+            </div>
+            <div id="donor-kpis" class="kpi-grid"></div>
+            <div class="grid-2">
+              <div class="card">
+                <h4>Observed Return Rate by Segment</h4>
+                <div id="donor-seg-chart" class="chart-box"></div>
+              </div>
+              <div class="card">
+                <h4>Observed Return Rate by Recency Bucket</h4>
+                <div id="donor-rec-chart" class="chart-box"></div>
+              </div>
+            </div>
+            <div class="card mt-16">
+              <h4>RFM Segment Breakdown</h4>
+              <div class="table-wrap" id="donor-seg-table"></div>
+            </div>
+            <div class="card mt-16">
+              <h4>Tenure Cohort Summary</h4>
+              <div class="table-wrap" id="donor-tenure-table"></div>
+            </div>
+          </section>
+
+          <!-- Panel 3: Demand Forecasting -->
+          <section id="panel-demand" class="tab-panel" role="tabpanel" aria-labelledby="tab-demand" hidden>
+            <div class="panel-header">
+              <div>
+                <h3>Engine 2 — Blood Demand Forecasting</h3>
+                <p>Chronological expanding-window forecasts with 80%/95% prediction intervals and z-score surge detection.</p>
+              </div>
+              <span id="demand-origin-badge" class="badge badge-syn">Synthetic Demo · Precomputed Python ML</span>
+            </div>
+            <div class="controls-row">
+              <div class="control-group">
+                <label for="demand-group">Blood Group</label>
+                <select id="demand-group">
+                  <option value="ALL">ALL Blood Groups</option>
+                </select>
+              </div>
+              <div class="control-group">
+                <label for="demand-horizon">Horizon</label>
+                <select id="demand-horizon">
+                  <option value="7">7 Days</option>
+                  <option value="14" selected>14 Days</option>
+                  <option value="30">30 Days</option>
+                </select>
+              </div>
+            </div>
+            <div id="demand-kpis" class="kpi-grid"></div>
+            <div class="card">
+              <h4 id="demand-chart-title">Historical Demand &amp; Forecast with Prediction Intervals</h4>
+              <div id="demand-line-chart" class="chart-box"></div>
+            </div>
+            <div class="grid-2 mt-16">
+              <div class="card">
+                <h4>Chronological Backtesting Comparison</h4>
+                <div class="table-wrap" id="demand-comp-table"></div>
+              </div>
+              <div class="card">
+                <h4>Detected Demand Surges (z ≥ 2.0)</h4>
+                <div class="table-wrap" id="demand-surge-table"></div>
+              </div>
+            </div>
+            <div class="provenance-note amber">
+              <strong>Transparency:</strong> Demand forecasting metrics reflect smooth seasonal synthetic demonstration data, not real hospital records. Uploaded CSVs use live in-browser 7-Day Moving Average forecasting and z-score surge detection.
+            </div>
+          </section>
+
+          <!-- Panel 4: Inventory Intelligence -->
+          <section id="panel-inventory" class="tab-panel" role="tabpanel" aria-labelledby="tab-inventory" hidden>
+            <div class="panel-header">
+              <div>
+                <h3>Engine 3 — Inventory Intelligence</h3>
+                <p>Editable minimum stock thresholds (saved in browser <code>localStorage</code>), expiry-risk buckets, and daily IN/OUT movements.</p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                <span id="inv-origin-badge" class="badge badge-syn">Synthetic Demo · 27 batches</span>
+                <button id="reset-thresholds" class="btn btn-secondary btn-sm" type="button">Reset Thresholds</button>
+              </div>
+            </div>
+            <div id="inv-kpis" class="kpi-grid"></div>
+            <div class="grid-2">
+              <div class="card">
+                <h4>Shelf-Life Expiry Buckets (ref: 2026-12-20)</h4>
+                <div id="inv-expiry-chart" class="chart-box"></div>
+              </div>
+              <div class="card">
+                <h4>Daily Stock Movements — Last 30 Days</h4>
+                <div id="inv-movement-chart" class="chart-box"></div>
+              </div>
+            </div>
+            <div class="card mt-16">
+              <h4>Blood-Group Stock &amp; Editable Minimum Thresholds</h4>
+              <p class="muted">Adjust any minimum threshold below to see coverage, reorder flags, and Overview shortage risk recalculate immediately.</p>
+              <div class="table-wrap" id="inv-summary-table"></div>
+            </div>
+            <div class="card mt-16">
+              <h4>Batch Expiry Detail</h4>
+              <div class="table-wrap" id="inv-batch-table"></div>
+            </div>
+          </section>
+
+          <!-- Panel 5: What-If Scenario Lab -->
+          <section id="panel-scenario" class="tab-panel" role="tabpanel" aria-labelledby="tab-scenario" hidden>
+            <div class="panel-header">
+              <div>
+                <h3>Interactive What-If Scenario Lab</h3>
+                <p>Stress-test demand surges, stock losses, delayed shipments, and campaign disruptions against the current 14-day plan.</p>
+              </div>
+              <button id="scenario-reset" class="btn btn-secondary btn-sm" type="button">Reset Scenario</button>
+            </div>
+            <div class="slider-grid">
+              <div class="slider-box">
+                <div class="slider-top"><label for="sc-demand">Global Demand Surge</label><span class="slider-val" id="sc-demand-val">0%</span></div>
+                <input type="range" id="sc-demand" min="0" max="60" step="5" value="0" />
+              </div>
+              <div class="slider-box">
+                <div class="slider-top"><label for="sc-seasonal">Seasonal Surge</label><span class="slider-val" id="sc-seasonal-val">0%</span></div>
+                <input type="range" id="sc-seasonal" min="0" max="30" step="5" value="0" />
+              </div>
+              <div class="slider-box">
+                <div class="slider-top"><label for="sc-stock-loss">Stock Decrease / Loss</label><span class="slider-val" id="sc-stock-loss-val">0%</span></div>
+                <input type="range" id="sc-stock-loss" min="0" max="40" step="5" value="0" />
+              </div>
+              <div class="slider-box">
+                <div class="slider-top"><label for="sc-delay">Delayed Shipment (units)</label><span class="slider-val" id="sc-delay-val">0</span></div>
+                <input type="range" id="sc-delay" min="0" max="200" step="10" value="0" />
+              </div>
+              <div class="slider-box">
+                <div class="slider-top"><label for="sc-drop">Donor Participation Drop</label><span class="slider-val" id="sc-drop-val">0%</span></div>
+                <input type="range" id="sc-drop" min="0" max="60" step="5" value="0" />
+              </div>
+              <div class="slider-box">
+                <div class="slider-top"><label for="sc-group">Targeted Group Surge</label><span class="slider-val" id="sc-group-surge-val">0%</span></div>
+                <div style="display:flex;gap:8px;align-items:center;">
+                  <select id="sc-group" aria-label="Specific blood group" style="width:92px;">
+                    <option value="None">None</option>
+                  </select>
+                  <input type="range" id="sc-group-surge" min="0" max="80" step="5" value="0" aria-label="Targeted blood group surge percentage" />
+                </div>
+              </div>
+            </div>
+            <div class="controls-row">
+              <label style="display:inline-flex;align-items:center;gap:8px;font-size:0.86rem;font-weight:600;cursor:pointer;">
+                <input type="checkbox" id="sc-postponed" /> Postpone planned campaign (0 hypothetical inflow)
+              </label>
+              <button type="button" class="btn btn-secondary btn-sm" id="sc-preset-trauma">Preset: Trauma +30% O-</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="sc-preset-holiday">Preset: Holiday Drop</button>
+            </div>
+            <div id="scenario-kpis" class="kpi-grid"></div>
+            <div class="card">
+              <h4>Baseline vs. Scenario Supply Balance by Blood Group</h4>
+              <div id="scenario-chart" class="chart-box"></div>
+            </div>
+            <div class="card mt-16">
+              <h4>Scenario Impact Table</h4>
+              <div class="table-wrap" id="scenario-table"></div>
+            </div>
+            <div class="provenance-note amber">
+              Hypothetical stress-test simulation only — hypothetical planned campaign inflow is shown separately and never treated as confirmed physical stock.
+            </div>
+          </section>
+
+          <!-- Panel 6: Model Lab -->
+          <section id="panel-models" class="tab-panel" role="tabpanel" aria-labelledby="tab-models" hidden>
+            <div class="panel-header">
+              <div>
+                <h3>Model Lab — Real Precomputed Python Evaluation</h3>
+                <p>Exact metrics, ROC curves, calibration, permutation/SHAP importance, and interactive threshold tuning from <code>src/models/donor_model.py</code>.</p>
+              </div>
+              <span class="badge badge-real">Precomputed from Python Pipeline</span>
+            </div>
+            <div id="model-kpis" class="kpi-grid"></div>
+            <div class="card mb-16">
+              <h4>Interactive Classification Threshold Explorer (Real Holdout Set)</h4>
+              <div class="controls-row" style="align-items:center;">
+                <div style="flex:1;min-width:200px;">
+                  <div class="slider-top">
+                    <label for="threshold-slider">Decision Threshold</label>
+                    <span class="slider-val" id="threshold-val">0.50</span>
+                  </div>
+                  <input type="range" id="threshold-slider" min="0.05" max="0.85" step="0.01" value="0.50" />
+                </div>
+              </div>
+              <div id="threshold-metrics" class="kpi-grid" style="margin-bottom:0;"></div>
+            </div>
+            <div class="grid-2">
+              <div class="card">
+                <h4>Holdout ROC Curves (All Trained Models)</h4>
+                <div id="model-roc-chart" class="chart-box"></div>
+              </div>
+              <div class="card">
+                <h4>Calibration Curve (Platt Sigmoid Scaling)</h4>
+                <div id="model-cal-chart" class="chart-box"></div>
+              </div>
+            </div>
+            <div class="grid-2 mt-16">
+              <div class="card">
+                <h4>Permutation Feature Importance (ROC-AUC)</h4>
+                <div id="model-perm-chart" class="chart-box"></div>
+              </div>
+              <div class="card">
+                <h4>Model Comparison Table</h4>
+                <div class="table-wrap" id="model-comp-table"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Panel 7: Data Centre -->
+          <section id="panel-data" class="tab-panel" role="tabpanel" aria-labelledby="tab-data" hidden>
+            <div class="panel-header">
+              <div>
+                <h3>Data Centre — Upload &amp; Schema Validator</h3>
+                <p>Upload your own CSVs to re-run donor segmentation, demand baselines/surges, or inventory expiry checks completely in the browser. Files never leave your device.</p>
+              </div>
+              <button id="reset-all-data" class="btn btn-secondary btn-sm" type="button">Restore Default Sample Data</button>
+            </div>
+            <div class="card mb-16">
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+                <h4 style="margin:0;">Realtime Data Feed (Live HTTP/HTTPS Polling)</h4>
+                <span id="rt-status-badge" class="badge badge-neutral">Not Connected</span>
+              </div>
+              <p class="muted">
+                Connect any public CORS-enabled CSV or JSON endpoint matching a BloodBridge AI schema.
+                Auto-refresh runs client-side with zero secrets — for private/authenticated hospital APIs, use the local Streamlit app.
+              </p>
+              <div class="controls-row">
+                <div class="control-group" style="min-width:150px;">
+                  <label for="rt-dataset">Dataset Schema</label>
+                  <select id="rt-dataset">
+                    <option value="donor">Donor History</option>
+                    <option value="demand">Blood Demand</option>
+                    <option value="inventory" selected>Blood Inventory</option>
+                  </select>
+                </div>
+                <div class="control-group" style="flex:2;min-width:210px;">
+                  <label for="rt-url">Endpoint URL (CSV or JSON, CORS-enabled)</label>
+                  <input type="text" id="rt-url" placeholder="https://example.org/api/blood-inventory.json" />
+                </div>
+                <div class="control-group" style="min-width:100px;">
+                  <label for="rt-format">Format</label>
+                  <select id="rt-format">
+                    <option value="auto" selected>Auto</option>
+                    <option value="json">JSON</option>
+                    <option value="csv">CSV</option>
+                  </select>
+                </div>
+                <div class="control-group" style="min-width:120px;">
+                  <label for="rt-interval">Auto-Refresh</label>
+                  <select id="rt-interval">
+                    <option value="0" selected>Off (manual)</option>
+                    <option value="15">Every 15s</option>
+                    <option value="30">Every 30s</option>
+                    <option value="60">Every 60s</option>
+                    <option value="300">Every 5 min</option>
+                  </select>
+                </div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+                <button id="rt-fetch-btn" class="btn btn-primary btn-sm" type="button">Fetch &amp; Activate Feed</button>
+                <button id="rt-stop-btn" class="btn btn-secondary btn-sm" type="button" disabled>Disconnect Feed</button>
+                <span id="rt-msg" class="small" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+            <div class="grid-3">
+              <div class="upload-box">
+                <h4>Donor CSV</h4>
+                <p>Required: <code>recency</code>, <code>frequency</code>, <code>time</code>, <code>target</code> (0/1). Accepts UCI column names too.</p>
+                <input type="file" id="upload-donor" accept=".csv,.data,text/csv" aria-label="Upload donor CSV" />
+                <div id="upload-donor-msg" class="small mt-12"></div>
+              </div>
+              <div class="upload-box">
+                <h4>Demand CSV</h4>
+                <p>Required: <code>date</code>, <code>blood_group</code>, <code>units_demanded</code>. Runs live 7-day MA &amp; surge detection.</p>
+                <input type="file" id="upload-demand" accept=".csv,text/csv" aria-label="Upload demand CSV" />
+                <div id="upload-demand-msg" class="small mt-12"></div>
+              </div>
+              <div class="upload-box">
+                <h4>Inventory CSV</h4>
+                <p>Required: <code>batch_id</code>, <code>blood_group</code>, <code>units_available</code>, <code>expiry_date</code>.</p>
+                <input type="file" id="upload-inventory" accept=".csv,text/csv" aria-label="Upload inventory CSV" />
+                <div id="upload-inventory-msg" class="small mt-12"></div>
+              </div>
+            </div>
+            <div class="card mt-16">
+              <h4>Historical Synthetic Campaign Summary <span class="badge badge-syn">Synthetic Demo</span></h4>
+              <div class="table-wrap" id="campaigns-table"></div>
+            </div>
+            <div class="card mt-16">
+              <h4>Active Data Provenance</h4>
+              <div id="provenance-summary" class="table-wrap"></div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Architecture</span>
+          <h2>How BloodBridge AI Works</h2>
+          <p>Three focused analytics engines feed one shared supply-intelligence layer while maintaining strict provenance between real benchmarks and synthetic demonstration data.</p>
+        </div>
+        <div class="grid-3">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h3>Donor Intelligence</h3>
+            <p>Ingests the real 748-row UCI RFMTC dataset, drops exact collinearity (<code>monetary = 250 × frequency</code>), assigns RFM segments, and trains calibrated return-propensity models with ROC/PR, permutation, and SHAP evaluation.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h3>Demand Forecasting</h3>
+            <p>Builds continuous daily series per blood group and runs expanding-window chronological cross-validation (no random shuffling) across Naive, 7-Day Moving Avg, Holt-Winters, and Ridge Lag ML with 80%/95% intervals.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h3>Inventory &amp; Scenario Lab</h3>
+            <p>Tracks batch-level usable stock, expiry buckets, and IN/OUT movements against configurable thresholds. Combines forecasts into shortage risk and lets planners stress-test surges and delays safely.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Use Cases -->
+    <section id="use-cases" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Who It Helps</span>
+          <h2>Use Cases</h2>
+          <p>Designed for non-clinical operational analytics, planning education, and healthcare data science portfolios.</p>
+        </div>
+        <div class="grid-3">
+          <div class="step-card">
+            <h3>Blood-Bank Operations</h3>
+            <p>Identify which blood groups have tight days-of-supply buffers or units approaching expiry within 7 days before scheduling outreach drives.</p>
+          </div>
+          <div class="step-card">
+            <h3>Stress-Test Planning</h3>
+            <p>Simulate holiday participation drops, delayed shipments, or targeted <code>O-</code> surges to inspect conservative supply gaps prior to making plans.</p>
+          </div>
+          <div class="step-card">
+            <h3>ML Evaluation &amp; Learning</h3>
+            <p>Inspect why chronological CV matters for forecasting, how Platt calibration affects Brier scores, and how decision thresholds trade precision for recall.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Web vs Local Comparison -->
+    <section id="compare" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Runtime Comparison</span>
+          <h2>Web Demo vs. Local Streamlit App</h2>
+          <p>GitHub Pages is static hosting. Core analytics, CSV validation, and scenario simulation run live in the browser; database persistence and live native ML training require the local Python app.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th>Browser Demo (GitHub Pages)</th>
+                <th>Local App (<code>streamlit run app.py</code>)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Donor RFM Segmentation &amp; Cohorts</td>
+                <td><span class="badge badge-real">Live in Browser</span></td>
+                <td><span class="badge badge-real">Live in Python</span></td>
+              </tr>
+              <tr>
+                <td>Shortage Matrix &amp; What-If Scenario Lab</td>
+                <td><span class="badge badge-real">Live in Browser</span></td>
+                <td><span class="badge badge-real">Live in Python</span></td>
+              </tr>
+              <tr>
+                <td>Inventory Expiry Buckets &amp; Movements</td>
+                <td><span class="badge badge-real">Live in Browser</span></td>
+                <td><span class="badge badge-real">Live in Python</span></td>
+              </tr>
+              <tr>
+                <td>CSV Upload &amp; Schema Validation</td>
+                <td><span class="badge badge-real">Live (client-side only)</span></td>
+                <td><span class="badge badge-real">Live in Python</span></td>
+              </tr>
+              <tr>
+                <td>Realtime Data Feed (CSV / JSON URL)</td>
+                <td><span class="badge badge-real">Live (CORS-enabled public)</span></td>
+                <td><span class="badge badge-real">Live + optional Bearer token</span></td>
+              </tr>
+              <tr>
+                <td>Threshold Explorer (Precision / Recall / F1)</td>
+                <td><span class="badge badge-real">Live on real holdout probs</span></td>
+                <td><span class="badge badge-real">Live in Python</span></td>
+              </tr>
+              <tr>
+                <td>Demand Forecasting (<code>Holt-Winters</code>, <code>Ridge</code>)</td>
+                <td><span class="badge badge-syn">Precomputed + Live MA7</span></td>
+                <td><span class="badge badge-real">Live Training</span></td>
+              </tr>
+              <tr>
+                <td>Train <code>XGBoost</code> / <code>Random Forest</code> / <code>SHAP</code></td>
+                <td><span class="badge badge-neutral">Local version only</span> (precomputed shown)</td>
+                <td><span class="badge badge-real">Full Training &amp; Export</span></td>
+              </tr>
+              <tr>
+                <td>SQLite / PostgreSQL Threshold &amp; Scenario DB</td>
+                <td><span class="badge badge-neutral">Local version only</span> (uses <code>localStorage</code>)</td>
+                <td><span class="badge badge-real">SQLAlchemy Persistence</span></td>
+              </tr>
+              <tr>
+                <td>Model Run Logging &amp; <code>.joblib</code> Artifacts</td>
+                <td><span class="badge badge-neutral">Local version only</span></td>
+                <td><span class="badge badge-real">Included</span></td>
+              </tr>
+              <tr>
+                <td>Synthetic Data Regeneration &amp; <code>pytest</code></td>
+                <td><span class="badge badge-neutral">Local version only</span></td>
+                <td><span class="badge badge-real">CLI Pipeline</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screenshots -->
+    <section id="screenshots" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Full Application</span>
+          <h2>Inside the Local Streamlit Platform</h2>
+          <p>Screenshots captured directly from running <code>streamlit run app.py</code> across its 8-page operational workspace.</p>
+        </div>
+        <div class="shot-grid">
+          <figure class="shot-card">
+            <img src="./assets/screenshots/home_dashboard.png" alt="BloodBridge AI Streamlit landing hub dashboard" loading="lazy" />
+            <figcaption><strong>Landing Hub</strong> — Top-level KPIs, provenance badges, and navigation to all three engines.</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <img src="./assets/screenshots/overview_dashboard.png" alt="Unified supply overview dashboard with shortage risk" loading="lazy" />
+            <figcaption><strong>Unified Supply Overview</strong> — Connects inventory, demand forecasts, and shortage indicators.</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <img src="./assets/screenshots/demand_forecasting.png" alt="Blood demand forecasting view with prediction intervals" loading="lazy" />
+            <figcaption><strong>Demand Forecasting</strong> — Chronological backtesting, surge flags, and 80%/95% intervals.</figcaption>
+          </figure>
+          <figure class="shot-card">
+            <img src="./assets/screenshots/scenario_lab.png" alt="Interactive what-if scenario stress-testing lab" loading="lazy" />
+            <figcaption><strong>What-If Scenario Lab</strong> — Stress-test surges, delays, and campaign drops safely.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Install -->
+    <section id="install" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Quick Start</span>
+          <h2>Run Locally</h2>
+          <p>Requires Python 3.11+. No API keys or paid services are needed for local demonstration mode.</p>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h4>Clone &amp; Launch Streamlit App</h4>
+            <pre><code>git clone https://github.com/Sidtyagi001/BloodBridge-AI.git
+cd BloodBridge-AI
+pip install -r requirements.txt
+streamlit run app.py</code></pre>
+          </div>
+          <div class="card">
+            <h4>Train Pipeline, Export Demo &amp; Run Tests</h4>
+            <pre><code>python src/train_pipeline.py
+python scripts/export_demo_data.py
+pytest</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Limitations & Responsible AI -->
+    <section id="limitations" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Responsible AI &amp; Scope</span>
+          <h2>Limitations &amp; Safety Notice</h2>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h4>Not a Medical Decision System</h4>
+            <p class="muted">BloodBridge AI is an educational and operational analytics demonstration. It does <strong>not</strong> assess medical eligibility for donation, recommend whether an individual should donate, determine blood compatibility, or make transfusion decisions.</p>
+          </div>
+          <div class="card">
+            <h4>Data Provenance</h4>
+            <p class="muted">Donor analytics uses the anonymized public UCI benchmark (Taiwan, March 2007, 748 rows). Demand, inventory, movements, and campaigns are clearly labelled synthetic datasets with zero personally identifiable information.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- License -->
+    <section id="license" class="section section-alt" style="padding:36px 0;">
+      <div class="container">
+        <h2 style="margin:0 0 8px;font-size:1.3rem;">License</h2>
+        <p style="margin:0;color:var(--text-muted);max-width:740px;">
+          No open-source license has been selected yet by the repository owner (matching the original
+          <a href="https://github.com/Sidtyagi001/Predict_Blood_Donations" target="_blank" rel="noopener">Predict_Blood_Donations</a>
+          repository, which had no <code>LICENSE</code> file). All rights remain reserved until the owner chooses a license.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>BloodBridge AI</strong> · Evolved from <code>Predict_Blood_Donations.ipynb</code> (preserved in repo root).
+      </div>
+      <div>
+        <a href="https://github.com/Sidtyagi001/BloodBridge-AI" target="_blank" rel="noopener">GitHub Repository</a>
+        &nbsp;·&nbsp;
+        <a href="https://github.com/Sidtyagi001/BloodBridge-AI/blob/main/docs/MODEL_CARD.md" target="_blank" rel="noopener">Model Card</a>
+        &nbsp;·&nbsp;
+        <a href="https://github.com/Sidtyagi001/BloodBridge-AI/blob/main/docs/LIMITATIONS.md" target="_blank" rel="noopener">Limitations</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./engine.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
